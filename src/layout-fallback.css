@@ -1,0 +1,51 @@
+/*
+  Structural fallbacks if Tailwind utilities fail to load (e.g. opening HTML without Vite).
+  Uses :where() to keep specificity low so real utilities win when present.
+*/
+
+:where(#root) {
+  min-height: 100vh;
+}
+
+:where(.app-shell) {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: #0f172a;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+:where(.app-body) {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Sidebar: hide on small screens, show as column on md+ */
+:where(.layout-sidebar) {
+  display: none;
+  flex-direction: column;
+  width: 16rem;
+  flex-shrink: 0;
+  border-right: 1px solid #e2e8f0;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 2rem 1rem 2rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  :where(.layout-sidebar) {
+    display: flex;
+  }
+}
+
+/* Mobile-only top nav row */
+:where(.topbar-mobile-nav) {
+  display: flex;
+}
+
+@media (min-width: 768px) {
+  :where(.topbar-mobile-nav) {
+    display: none !important;
+  }
+}
